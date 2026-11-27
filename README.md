@@ -25,6 +25,7 @@ Data stays in the local Auday library. Tasks are queued to the bound Codex conve
 - Codex CLI，支持 `queue --thread` / with `queue --thread` support
 - [auday-skill](https://github.com/666ghj/auday-skill) 与已同步记录 / synced Auday records
 - macOS 原生保存需要 Xcode Command Line Tools (`swiftc`)
+- 必须由安装者自己正在使用的 Codex 会话启动；不要将 `CODEX_HOME` 指向空目录，队列需要访问当前对话的会话库。
 
 ## 运行 / Run
 
@@ -50,10 +51,10 @@ python3 assets/app/launch.py --thread <current-thread-id>
 ## 范围 / Scope
 
 - 已接入 Codex；Claude、WorkBuddy 的自动投递未实现。
-- 本机 macOS 保存流程已验证；Windows 原生保存未实现，干净机器安装尚未完整验收。
+- 本机 macOS 保存流程已验证；Windows 原生保存未实现，已从 GitHub 全新目录进行隔离资料库测试；尚未进行第二台物理机器验收。
 - 不附带用户记录、生成作品、连接信息或 `agent-binding.local.json`。
 
-Codex is integrated. Automatic Claude/WorkBuddy dispatch and native Windows saving are not implemented. macOS saving has been tested locally; clean-machine installation has not been fully validated. No user records, generated works, credentials, or conversation bindings are included.
+Codex is integrated. Automatic Claude/WorkBuddy dispatch and native Windows saving are not implemented. macOS saving has been tested locally; a fresh GitHub checkout has been tested with an isolated data library; a second physical machine has not been tested. No user records, generated works, credentials, or conversation bindings are included.
 
 ## 文档与许可 / Docs & licenses
 
