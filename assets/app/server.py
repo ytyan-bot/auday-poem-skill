@@ -230,5 +230,6 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     os.chdir(ROOT)
-    print("http://127.0.0.1:8766", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", 8766), Handler).serve_forever()
+    port = int(os.environ.get("AUDAY_POEM_PORT", "8766"))
+    print(f"http://127.0.0.1:{port}", flush=True)
+    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()

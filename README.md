@@ -45,7 +45,7 @@ The launcher binds to `CODEX_THREAD_ID`. If unavailable, pass the actual current
 python3 assets/app/launch.py --thread <current-thread-id>
 ```
 
-可选 / Optional: `--manual` 使用文件交接，不自动唤醒 Agent。`AUDAY_LIBRARY` 可覆盖默认资料库 `~/Auday/default/library`。
+可选 / Optional: `--manual` 使用文件交接，不自动唤醒 Agent。`AUDAY_POEM_PORT` 可修改默认端口 `8766`；`AUDAY_LIBRARY` 可覆盖默认资料库 `~/Auday/default/library`。
 
 ## 范围 / Scope
 
