@@ -1,0 +1,9 @@
+/* Measured against Auday 1.1.0 (75), USB screenshot 1206 x 2622. */
+.card{position:relative;container-type:inline-size;aspect-ratio:1062/906;background:#050505;border:1px solid #292929;border-radius:5.27cqw;overflow:hidden;box-shadow:none;color:#e5e3eb;display:block}
+.card .art{position:absolute;left:0;top:0;width:100%;height:46.36%;min-height:0;overflow:hidden}
+.card canvas{width:100%;height:100%;display:block}
+.card .copy{position:absolute;inset:0;padding:0;display:block;pointer-events:none}
+.card .label{position:absolute;left:6.78%;top:49.1%;margin:0;font-family:"PingFang SC",sans-serif;font-size:3.39cqw;font-weight:400;line-height:1.294;letter-spacing:0;color:#909094}
+.card .poem{position:absolute;left:6.78%;right:6.78%;top:57.4%;margin:0;font-family:"PingFang SC",sans-serif;font-size:7.721cqw;font-weight:400;line-height:1.34146;letter-spacing:0;white-space:pre-wrap;overflow-wrap:anywhere;background:linear-gradient(#e5e3eb,#c7c3d0);color:transparent;background-clip:text;-webkit-background-clip:text}
+.card .foot{position:absolute;left:6.78%;right:6.78%;top:87.06%;margin:0;padding:0;display:flex;align-items:center;justify-content:space-between;font-family:-apple-system,"PingFang SC",sans-serif;font-size:3.955cqw;line-height:1.4;font-weight:400;color:#9d9ba4;letter-spacing:0;gap:12px}
+.card .card-arrow{width:4.9cqw;height:4.9cqw;display:block;flex-shrink:0}

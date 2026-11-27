@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>每日诗笺 · 流光马赛克</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f5;display:grid;min-height:100vh;place-items:center;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.card{width:531px;height:453px;border-radius:28px;background:#050505;overflow:hidden;display:flex;flex-direction:column;color:#e8e4eb}
+.art{height:210px;flex-shrink:0}canvas{display:block;width:100%;height:100%}
+.copy{padding:0 35px 30px;flex:1;display:flex;flex-direction:column}
+.label{font-size:18px;color:#939199;margin-bottom:18px;letter-spacing:1px}
+.poem{font-size:38px;line-height:1.45;letter-spacing:.5px;margin:0}
+.foot{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;font-size:18px;color:#929099}
+.controls{display:none}
+body{overflow:hidden}.card{width:100%;height:auto;aspect-ratio:1062/906}</style><link rel="stylesheet" href="card-layout.css"><style>
+body[data-render-style="emoji"]{background:#f8f5f3}body[data-render-style="emoji"] .card{background:radial-gradient(ellipse at 50% 15%,#fffdfc,#f5e5eb);border-color:#ead9df;box-shadow:none}body[data-render-style="emoji"] .card .poem{background:none;color:#503a43;-webkit-text-fill-color:initial;font-weight:400}body[data-render-style="emoji"] .card .label,body[data-render-style="emoji"] .card .foot{color:#8e747d}
+body[data-render-style="emoji"]{background:#f8f8f5}body[data-render-style="emoji"] .card .poem{font-weight:400}
+</style>
+<link rel="stylesheet" href="card-study.css?v=shadow8"><body data-study="true" data-render-style="emoji"><article class="card"><div class="art"><canvas id="art"></canvas></div><div class="copy">
+<div class="label">每日诗笺</div>
+<p class="poem">一日一句，把日子过成诗。</p>
+<div class="foot"><span>本日待生成</span><span><span id="kind" hidden>翻页</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+</div></article>
+<div class="controls"><button id="pause"></button><button id="save"></button></div>
+<script src="pink-art.js"></script><script src="composition-planner.js?v=recipe1"></script><script src="emoji-gestures.js"></script><script src="recipe-renderer.js?v=recipe1"></script><script src="card-compositions.js?v=depth3"></script><script src="card-study-art.js?v=original-emoji13"></script><script src="card-art.js?v=hd4"></script><script>setShape("photo")</script><script>
+const query=new URLSearchParams(location.search),variant='emoji';document.body.dataset.renderStyle=variant;document.body.dataset.export='true';
+setShape('book');setCardCompositionContext({});document.querySelector('.poem').textContent='一日一句，把日子过成诗。';document.querySelector('.foot>span').textContent='本日待生成';
+</script></body></html><script>if(query.get('day'))fetch('ten-days.json').then(r=>r.json()).then(rows=>{const row=rows.find(r=>r.date===query.get('day'));if(row){document.querySelector('.poem').textContent=formatCardPoem(row.text);document.querySelector('.foot>span').textContent=row.date;setShape(row.motif);setCardCompositionContext(row)}});</script><script>if(query.get('scene')==='mosaic')document.querySelector('.card').dataset.scene='mosaic';</script><script>document.querySelector('.card').dataset.mosaic=query.get('mosaic')||'arc';</script><script>if(query.get('glyph')==='only')document.querySelector('.card').dataset.glyphOnly='true';</script>
+<script>if(["cloud","flow","defocus"].includes(query.get("atmosphere")))document.querySelector(".card").dataset.atmosphere=query.get("atmosphere");</script>
+
+<script>
+if(query.get('example'))fetch('design-examples.json').then(r=>r.json()).then(rows=>{
+ const row=rows.find(r=>r.id===query.get('example'));if(!row)return;
+ setShape(row.motif);setCardCompositionContext(row);
+ document.querySelector('.poem').textContent=formatCardPoem(row.text);
+ document.querySelector('.foot>span').textContent=row.date||'构图示例';
+});
+</script>
+
+<script src="html2canvas.min.js"></script><script>
+const oldDownload=document.querySelector('.foot>span:last-child');const downloadControl=document.createElement('button');downloadControl.type='button';downloadControl.innerHTML=oldDownload.innerHTML;oldDownload.replaceWith(downloadControl);
+downloadControl.setAttribute('role','button');downloadControl.setAttribute('tabindex','0');downloadControl.setAttribute('aria-label','保存卡片到本地');downloadControl.style.cursor='pointer';
+function showSaveDialog(path,error){
+ let host=document;try{if(parent!==window&&parent.location.origin===location.origin)host=parent.document}catch(e){}
+ let dialog=host.getElementById('card-save-dialog');
+ if(!dialog){
+  dialog=host.createElement('dialog');dialog.id='card-save-dialog';dialog.setAttribute('aria-labelledby','card-save-title');
+  dialog.style.cssText='width:min(360px,calc(100vw - 48px));box-sizing:border-box;padding:28px;border:1px solid #e4dce1;border-radius:24px;background:linear-gradient(145deg,#fffafa,#f4f3fa);color:#382f39;box-shadow:0 24px 90px #30213730';
+  const style=host.createElement('style');style.textContent='#card-save-dialog::backdrop{background:rgba(25,22,30,.34);backdrop-filter:blur(4px)}#card-save-dialog h2{font:600 24px/1.3 system-ui;margin:0 0 18px}#card-save-dialog p{font:12px/1.7 system-ui;overflow-wrap:anywhere;margin:8px 0}#card-save-dialog button{font:12px system-ui;width:100%;margin-top:20px;padding:12px;border:0;border-radius:14px;background:#302e36;color:white;cursor:pointer}';host.head.append(style);
+  dialog.innerHTML='<h2 id="card-save-title"></h2><p class="save-name"></p><p class="save-location"></p><button type="button">知道了</button>';
+  dialog.querySelector('button').onclick=()=>dialog.close();host.body.append(dialog);
+ }
+ dialog.querySelector('h2').textContent=error?'保存失败':'卡片已保存';
+ dialog.querySelector('.save-name').textContent=error||'已存入下载文件夹';
+ dialog.querySelector('.save-location').textContent=error?'请稍后重试。':'';
+ if(!dialog.open)dialog.showModal();
+}
+async function saveCardImage(){
+ if(downloadControl.disabled)return;
+ downloadControl.disabled=true;
+ document.getElementById('save-status')?.remove();
+ downloadControl.setAttribute('aria-label','正在保存卡片');
+ try{
+ await document.fonts.ready;
+ const card=document.querySelector('.card');
+ const out=await html2canvas(card,{scale:1062/card.getBoundingClientRect().width,backgroundColor:null,logging:false,scrollX:0,scrollY:0});
+ const response=await fetch('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:out.toDataURL('image/png'),date:card.querySelector('.foot>span:first-child').textContent.trim(),type:card.querySelector('.label').textContent.trim(),palette:card.dataset.palette})});const result=await response.json();if(!response.ok)throw Error(result.error);if(result.cancelled)return;downloadControl.title='已保存到 '+result.path;downloadControl.setAttribute('aria-label','已保存到下载文件夹');document.querySelector('.card').dataset.savedPath=result.path;
+ }catch(error){showSaveDialog('',error.message)}finally{downloadControl.disabled=false;downloadControl.setAttribute('aria-label','保存卡片到本地')}
+}
+
+downloadControl.onclick=saveCardImage;
+</script>
+<script>document.body.dataset.standalone=new URLSearchParams(location.search).get("studio")==="1"?"false":"true";</script>

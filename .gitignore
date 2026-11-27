@@ -1,0 +1,4 @@
+**/agent-binding.local.json
+**/__pycache__/
+**/SaveCard.app/
+.DS_Store

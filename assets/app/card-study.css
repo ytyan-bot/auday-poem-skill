@@ -1,0 +1,117 @@
+/* Abstract iridescence; shared layout edges and a quiet reading area. */
+body[data-study="true"]{background:#faf6f8;color:#4d3b49}
+body[data-study="true"] .card{
+ --bloom-a:#efbdd8;--bloom-b:#c6c6ed;--bloom-c:#c8e6df;--bloom-d:#f4dfbb;
+ background:#f6eef3;border-color:#e9dde5;box-shadow:0 12px 36px #6b505d12;isolation:isolate;
+}
+body[data-study="true"] .card[data-palette="lavender"]{--bloom-a:#d6bde9;--bloom-b:#c2d3f1;--bloom-c:#e8c7df;--bloom-d:#eae4c7}
+body[data-study="true"] .card[data-palette="peach"]{--bloom-a:#f6cfb6;--bloom-b:#edbfd3;--bloom-c:#e0d0ec;--bloom-d:#f5e5c0}
+body[data-study="true"] .card[data-palette="mint"]{--bloom-a:#bfe5d6;--bloom-b:#c6dcee;--bloom-c:#dcd0ee;--bloom-d:#eae7c7}
+body[data-study="true"] .card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,#fcecf3,#fff2e7);opacity:1}
+body[data-study="true"] .card:after{display:none}
+body[data-study="true"] .card .art{height:46.36%;z-index:1;border-bottom:1px solid #b396a35c;box-sizing:border-box}
+body[data-study="true"] .card .art:after{display:block;content:"";position:absolute;inset:auto 0 0;height:1px;background:#ffffff60;pointer-events:none}
+body[data-study="true"] .card .copy{inset:50.4% 6.78% 6.8%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:3.15cqw;padding:0;z-index:2}
+body[data-study="true"] .card .label{position:static;font-size:2.9cqw;line-height:1.4;letter-spacing:.12em;color:#70616b;margin:0}
+body[data-study="true"] .card .poem{position:static;margin:0;font-size:7.1cqw;line-height:1.44;letter-spacing:0;font-weight:400;background:none;color:#392f37;-webkit-text-fill-color:initial;text-shadow:none;text-wrap:pretty;align-self:start}
+body[data-study="true"] .card .foot{position:static;font-size:3.2cqw;line-height:1.4;color:#70616b;padding:0;margin:0}
+body[data-study="true"] .card .card-arrow{width:4cqw;height:4cqw}
+body[data-study="true"] .card[data-finish="paper"]:before{background:#fffaf5;opacity:1}
+body[data-study="true"] .card[data-finish="paper"]{background:#f7f2ee}
+body[data-study="true"] .card[data-motion-state="paused"]:before{animation-play-state:paused}
+body[data-study="true"] .side{background:#fff6fa;color:#56394b}
+body[data-study="true"] .choices{flex-wrap:wrap}
+.card-options{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 28px;color:#765469;font:14px -apple-system,'PingFang SC',sans-serif}
+.card-options select,.card-options button{min-height:40px;border:1px solid #dfced8;border-radius:12px;background:#fffafc;color:#68465a;padding:9px 12px;font:inherit}
+.card-options button{cursor:pointer;transition:transform 150ms ease-out,background-color 150ms ease-out}
+.card-options button:not(:disabled):active{transform:scale(.96)}
+.card-options :focus-visible{outline:2px solid #98759c;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.card-options button:hover{background:#f4e7ef}}
+@keyframes poem-light-drift{0%,100%{transform:translate(-1.5%,0) rotate(-2deg)}25%{transform:translate(0,-1.5%) rotate(0)}50%{transform:translate(1.5%,0) rotate(2deg)}75%{transform:translate(0,1.5%) rotate(0)}}
+@media(prefers-reduced-motion:reduce){body[data-study="true"] .card:before{animation:none}.card-options button{transition:none}}
+
+@media(max-width:650px){.card-options select,.card-options button{font-size:16px}}
+
+/* Whole-card themes: reading surface, ink, divider, and artwork stay coordinated. */
+body[data-study="true"] .card{border-color:transparent;box-shadow:0 0 0 1px #00000009,0 4px 12px #30263306}
+body[data-study="true"] .card[data-resolved-palette="blue"]:before{background:linear-gradient(135deg,#f1f6fb,#e9f1f8)}
+body[data-study="true"] .card[data-resolved-palette="blue"] .poem{color:#253b50}
+body[data-study="true"] .card[data-resolved-palette="blue"] .label,body[data-study="true"] .card[data-resolved-palette="blue"] .foot{color:#63778a}
+body[data-study="true"] .card[data-resolved-palette="paper"]:before{background:#f7f2e8}
+body[data-study="true"] .card[data-resolved-palette="paper"] .poem{color:#493e32}
+body[data-study="true"] .card[data-resolved-palette^="dark"]{background:#171c27;box-shadow:0 0 0 1px #ffffff12}
+body[data-study="true"] .card[data-resolved-palette^="dark"]:before{background:linear-gradient(145deg,#202634,#181e2a)}
+body[data-study="true"] .card[data-resolved-palette^="dark"] .poem{color:#f0edf3}
+body[data-study="true"] .card[data-resolved-palette^="dark"] .label,body[data-study="true"] .card[data-resolved-palette^="dark"] .foot{color:#b1b8c8}
+body[data-study="true"] .card[data-resolved-palette^="dark"] .art{border-color:#ffffff1c}
+body[data-study="true"] .card[data-resolved-palette^="dark"] .art:after{background:transparent}
+
+body[data-study="true"] .card[data-resolved-palette="sage"]:before{background:#f0f5ef}
+body[data-study="true"] .card[data-resolved-palette="sage"] .poem{color:#324a40}
+body[data-study="true"] .card[data-resolved-palette="darkviolet"]:before{background:linear-gradient(145deg,#282131,#201b29)}
+body[data-study="true"] .card[data-resolved-palette="darkteal"]:before{background:linear-gradient(145deg,#1e3034,#18262c)}
+
+/* Color continues through the reading surface; only a hairline marks the zones. */
+body[data-study="true"] .card .art{border-bottom-color:#a799a51a}
+body[data-study="true"] .card .art:after{height:16%;background:linear-gradient(transparent,#fff1eb55)}
+body[data-study="true"] .card:before{background:radial-gradient(ellipse at 78% 25%,#efd7f47a,rgba(239,215,244,0) 70%),linear-gradient(135deg,#fbe6ef,#fff0df);background-size:125% 125%;animation:card-wash 22s ease-in-out infinite alternate}
+body[data-study="true"] .card[data-resolved-palette="blue"]:before{background:radial-gradient(ellipse at 75% 15%,#c5daf580,rgba(197,218,245,0) 75%),linear-gradient(140deg,#e8f0fa,#edf6f7)}
+body[data-study="true"] .card[data-resolved-palette="paper"]:before{background:radial-gradient(ellipse at 80% 10%,#ead6c377,rgba(234,214,195,0) 70%),linear-gradient(140deg,#f2eadb,#fbf4e9)}
+body[data-study="true"] .card[data-resolved-palette="sage"]:before{background:radial-gradient(ellipse at 70% 20%,#c5e0dc66,rgba(197,224,220,0) 75%),linear-gradient(140deg,#edf3e8,#f5f3e6)}
+body[data-study="true"] .card[data-resolved-palette^="dark"] .art:after{background:linear-gradient(transparent,#20263766)}
+body[data-study="true"] .card[data-resolved-palette^="dark"] .art{border-bottom-color:#ffffff12}
+body[data-study="true"] .card[data-resolved-palette^="dark"]:before{background:radial-gradient(ellipse at 75% 15%,#526b9340,rgba(82,107,147,0) 80%),linear-gradient(140deg,#242a3a,#191f2c)}
+body[data-study="true"] .card[data-resolved-palette="darkviolet"]:before{background:radial-gradient(ellipse at 75% 15%,#88629b30,rgba(136,98,155,0) 80%),linear-gradient(140deg,#302438,#201e2b)}
+body[data-study="true"] .card[data-resolved-palette="darkteal"]:before{background:radial-gradient(ellipse at 75% 15%,#4b8d9730,rgba(75,141,151,0) 80%),linear-gradient(140deg,#24393b,#1a2731)}
+@keyframes card-wash{from{background-position:0% 20%}to{background-position:100% 75%}}
+body[data-study="true"] .card[data-motion-state="paused"]:before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){body[data-study="true"] .card:before{animation:none}}
+body[data-study="true"] .card:before{background-size:125% 125%}
+/* Separate art and copy through spacing and a feathered color transition. */
+body[data-study="true"] .card .art{border-bottom:0;mask-image:none;-webkit-mask-image:none}
+body[data-study="true"] .card .art:after{display:none}
+
+/* Neutral empty state is independent from the selected generated-card theme. */
+body[data-study="true"] .card[data-empty="true"]{background:#efedef;color:#514e55;--bloom-a:#e7e4e9;--bloom-b:#dedde4;--bloom-c:#f2f0ed;--bloom-d:#e8e6e9}
+body[data-study="true"] .card[data-empty="true"]:before{background:radial-gradient(ellipse at 28% 12%,#faf9fa,transparent 65%),linear-gradient(135deg,#e9e7eb,#f3f1f1);animation:none}
+body[data-study="true"] .card[data-empty="true"] .poem{color:#514e55!important;-webkit-text-fill-color:#514e55!important}
+body[data-study="true"] .card[data-empty="true"] .label,body[data-study="true"] .card[data-empty="true"] .foot{color:#8a858e!important}
+
+body[data-study="true"] .card .poem{white-space:pre-line;word-break:normal;overflow-wrap:anywhere;line-break:strict;text-wrap:pretty;min-height:0}
+
+body[data-study="true"] .card .poem{text-wrap:balance}
+
+body[data-study="true"] .card .foot>span:last-child{display:grid;place-items:center;min-width:28px;min-height:28px;color:inherit}body[data-study="true"] .card .card-arrow{width:5cqw;height:5cqw}
+
+body[data-study="true"] .card .foot>span:last-child{display:none!important}
+
+body[data-study="true"] .card .foot>span:last-child{display:grid!important;cursor:pointer}
+
+.card .foot>button{border:0;background:transparent;color:inherit;padding:0;display:grid;place-items:center;width:28px;height:28px;cursor:pointer}
+/* Original quiet footer action: download arrow only. */
+body[data-study="true"] .card .foot>button{appearance:none;-webkit-appearance:none;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0;color:inherit;display:grid;place-items:center;width:24px;height:24px;min-width:0;min-height:0;cursor:pointer;line-height:1}
+body[data-study="true"] .card .foot>button .card-arrow{width:4.4cqw;height:4.4cqw;display:block}
+body[data-study="true"] .card .foot>button:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+
+/* Balance the art and copy inside one continuous rounded surface. */
+body[data-study="true"] .card{overflow:hidden;isolation:isolate;border-radius:22px;clip-path:inset(0 round 22px)}
+body[data-study="true"] .card .art{overflow:hidden}
+body[data-study="true"] .card .foot{align-items:center;min-height:24px}
+body[data-study="true"] .card .copy{inset:50% 7.2% 7.2%;gap:2.8cqw}body[data-study="true"] .card .poem{font-size:6.8cqw;line-height:1.48}body[data-study="true"] .card .foot{width:100%;justify-content:space-between}
+body[data-study="true"] .card .poem{text-align:center;width:100%}body[data-study="true"] .card .label{text-align:center}
+
+body[data-study="true"] .card .poem,body[data-study="true"] .card .label{text-align:left}
+body[data-study="true"] .card .foot>button{pointer-events:auto;position:relative;z-index:3;width:32px;height:32px}
+body[data-study="true"] .card .foot>button svg,body[data-study="true"] .card .foot>button svg *{pointer-events:none}
+/* Editorial card rhythm: a clear object, quiet label, readable couplet. */
+body[data-study="true"] .card .art{height:47%}
+body[data-study="true"] .card .copy{inset:50% 7.2% 7%;gap:2.7cqw;grid-template-rows:auto minmax(0,1fr) auto}
+body[data-study="true"] .card .label{font-size:2.9cqw;line-height:1.4;letter-spacing:.06em}
+body[data-study="true"] .card .poem{font-size:6.5cqw;line-height:1.5;text-align:left;align-self:start}
+body[data-study="true"] .card .foot{font-size:3cqw;line-height:1.4}
+body[data-standalone="true"]{padding:24px;overflow:auto;min-height:100vh;background:#f5f2eb;display:grid;place-items:center}
+body[data-standalone="true"] .card{width:min(100%,430px);aspect-ratio:1062/906;height:auto;box-shadow:0 10px 40px #51463b0d}
+body[data-study="true"] .card{border:0!important;box-shadow:none;border-radius:22px;clip-path:none}
+body[data-study="true"]{background:transparent}
+
+body[data-study="true"] .card,body[data-standalone="true"] .card{box-shadow:none!important}body[data-study="true"] .card:before{animation:none!important}
